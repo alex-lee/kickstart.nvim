@@ -821,7 +821,14 @@ do
     --    https://github.com/mrcjkb/rustaceanvim
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
-    -- rust_analyzer = {},
+    rust_analyzer = {
+      settings = {
+        ['rust-analyzer'] = {
+          check = { command = 'clippy' }, -- clippy lints on save instead of plain `cargo check`
+          -- cargo = { features = 'all' },
+        },
+      },
+    },
 
     stylua = {}, -- Used to format Lua code
 
@@ -885,6 +892,9 @@ do
     -- You can add other tools here that you want Mason to install
     'ktlint',
   })
+  -- rust-analyzer comes from rustup (`rustup component add rust-analyzer`), so
+  -- it matches the toolchain
+  ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' end, ensure_installed)
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
@@ -925,6 +935,7 @@ do
         markdown = true,
         odin = true,
         python = true,
+        rust = true,
         sh = true,
         templ = true,
         terraform = true,
@@ -963,6 +974,7 @@ do
       markdown = { 'prettier' },
       odin = { 'odinfmt' },
       python = { 'ruff_format', 'ruff_organize_imports' },
+      rust = { 'rustfmt' },
       sh = { 'shfmt' },
       sql = { 'pg_format' },
       templ = { 'rustywind', 'templ' },
@@ -971,7 +983,6 @@ do
       typescriptreact = { 'prettier', 'eslint_d' },
       yaml = { 'prettier' },
       zig = { 'zigfmt' },
-      -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
@@ -1105,6 +1116,7 @@ do
     'odin',
     'python',
     'query',
+    'rust',
     'sql',
     'templ',
     'terraform',
